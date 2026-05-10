@@ -1,0 +1,522 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.device-wrap {
+  display: flex; justify-content: center;
+  padding: 1.5rem 0;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+}
+.phone {
+  width: 320px; min-height: 580px;
+  background: var(--color-background-primary);
+  border-radius: 28px;
+  border: 0.5px solid var(--color-border-secondary);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.tg-header {
+  background: #2AABEE; padding: 12px 16px 10px;
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.tg-back { color: white; font-size: 22px; cursor: pointer; line-height: 1; }
+.tg-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: white; font-weight: 500;
+}
+.tg-title { color: white; font-size: 15px; font-weight: 500; line-height: 1.2; }
+.tg-sub { color: rgba(255,255,255,0.8); font-size: 11px; }
+.chat-area {
+  flex: 1; padding: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+  overflow-y: auto; background: #EBF5FB;
+}
+.msg-bot, .msg-user {
+  max-width: 86%; padding: 8px 12px; border-radius: 12px;
+  font-size: 13px; line-height: 1.5; color: var(--color-text-primary);
+}
+.msg-bot {
+  background: white; align-self: flex-start;
+  border-radius: 4px 12px 12px 12px;
+  border: 0.5px solid var(--color-border-tertiary);
+}
+.msg-user {
+  background: #DCF8C6; align-self: flex-end;
+  border-radius: 12px 4px 12px 12px; color: #1a1a1a;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tg-btn {
+  background: white; border: 0.5px solid #2AABEE; color: #2AABEE;
+  border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+  font-family: var(--font-sans); transition: background 0.15s;
+}
+.tg-btn:hover { background: #EBF5FB; }
+.tg-btn.sel { background: #2AABEE; color: white; }
+.tg-btn.blue { background: #2AABEE; color: white; border-color: #2AABEE; }
+.tg-btn.blue:hover { background: #1a9fd9; }
+
+.card-swipe {
+  background: white; border-radius: 12px;
+  border: 0.5px solid var(--color-border-tertiary);
+  overflow: hidden; margin-top: 6px;
+}
+.card-photo {
+  width: 100%; height: 96px;
+  display: flex; align-items: center; justify-content: center;
+}
+.card-initials {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 500;
+}
+.card-body { padding: 10px 12px 4px; }
+.card-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+.card-spec { font-size: 12px; color: var(--color-text-secondary); margin-top: 1px; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+.card-request {
+  font-size: 12px; color: var(--color-text-secondary);
+  margin: 8px 12px 0; padding: 7px 10px; border-radius: 8px;
+  background: #f7f9fc; border: 0.5px solid var(--color-border-tertiary); line-height: 1.4;
+}
+.card-actions { display: flex; gap: 8px; padding: 8px 12px 10px; margin-top: 8px; }
+.btn-like { flex: 1; padding: 8px; border-radius: 8px; border: none; font-size: 13px; cursor: pointer; font-family: var(--font-sans); font-weight: 500; }
+.btn-skip { background: #f0f0f0; color: #555; }
+.btn-skip:hover { background: #e5e5e5; }
+.btn-heart { background: #2AABEE; color: white; }
+.btn-heart:hover { background: #1a9fd9; }
+
+.likes-bar {
+  display: flex; gap: 4px; align-items: center;
+  background: white; border-radius: 8px; padding: 6px 10px; margin-top: 6px;
+  font-size: 12px; color: var(--color-text-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+}
+.like-dot { width: 12px; height: 12px; border-radius: 50%; }
+.like-dot.used { background: #ddd; }
+.like-dot.avail { background: #2AABEE; }
+
+.contact-row {
+  display: flex; align-items: center; gap: 10px;
+  background: #EBF5FB; border-radius: 8px; padding: 8px 12px; margin-bottom: 6px;
+}
+.contact-label { font-size: 11px; color: #1a7aaa; }
+.contact-val { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+
+.profile-preview {
+  background: white; border-radius: 12px;
+  border: 0.5px solid var(--color-border-tertiary);
+  overflow: hidden; margin-top: 4px;
+}
+.profile-cover { height: 80px; position: relative; }
+.profile-pic-wrap {
+  position: absolute; bottom: -28px; left: 14px;
+}
+.profile-pic {
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 500;
+  border: 3px solid white;
+}
+.profile-info { padding: 34px 14px 8px; }
+.profile-name { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.profile-spec { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.profile-section { padding: 8px 14px; border-top: 0.5px solid var(--color-border-tertiary); }
+.profile-label { font-size: 10px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.profile-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
+
+.nav-dots {
+  display: flex; justify-content: center; gap: 5px; padding: 10px; flex-shrink: 0;
+  border-top: 0.5px solid var(--color-border-tertiary);
+  background: var(--color-background-primary);
+  flex-wrap: wrap;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--color-border-secondary); cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.dot.active { background: #2AABEE; transform: scale(1.3); }
+.dot-label { font-size: 9px; color: var(--color-text-secondary); text-align: center; margin-top: 2px; }
+.dot-group { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+</style>
+
+<h2 class="sr-only">Интерактивный прототип Telegram-бота Unio — треки для креатора и бизнеса</h2>
+
+<div class="device-wrap">
+  <div class="phone">
+    <div class="tg-header">
+      <div class="tg-back" id="back-btn" onclick="goBack()" style="display:none; margin-right:2px">‹</div>
+      <div class="tg-avatar">U</div>
+      <div>
+        <div class="tg-title">Unio Bot</div>
+        <div class="tg-sub" id="screen-label">онлайн</div>
+      </div>
+    </div>
+
+    <div class="chat-area" id="chat"></div>
+
+    <div class="nav-dots" id="dots"></div>
+  </div>
+</div>
+
+<script>
+let current = 0;
+let hist = [];
+let userType = 'creator';
+
+const allScreens = {
+
+  start: {
+    label: 'Старт',
+    render: () => `
+      <div class="msg-bot">👋 Привет! Я <b>Unio</b> — помогаю находить партнёров для коллабораций.<br><br>Здесь встречаются <b>креаторы</b> и <b>бизнес</b> для совместных проектов.</div>
+      <div class="msg-bot">Ты регистрируешься как:</div>
+      <div class="msg-bot"><div class="btn-row">
+        <button class="tg-btn" onclick="setType('creator');send('Я — Креатор 🎨','c_spec')">🎨 Креатор</button>
+        <button class="tg-btn" onclick="setType('biz');send('Я — Бизнес 🏢','b_sphere')">🏢 Бизнес</button>
+      </div></div>
+    `
+  },
+
+  c_spec: {
+    label: 'Специализация',
+    render: () => `
+      <div class="msg-user">Я — Креатор 🎨</div>
+      <div class="msg-bot">Отлично! Выбери специализацию:</div>
+      <div class="msg-bot"><div class="btn-row">
+        <button class="tg-btn" onclick="send('Фотограф','c_profile')">Фотограф</button>
+        <button class="tg-btn" onclick="send('Дизайнер','c_profile')">Дизайнер</button>
+        <button class="tg-btn" onclick="send('Видеограф','c_profile')">Видеограф</button>
+        <button class="tg-btn" onclick="send('SMM','c_profile')">SMM</button>
+        <button class="tg-btn" onclick="send('Иллюстратор','c_profile')">Иллюстратор</button>
+        <button class="tg-btn" onclick="send('Другое','c_profile')">Другое</button>
+      </div></div>
+    `
+  },
+
+  c_profile: {
+    label: 'Профиль',
+    render: () => `
+      <div class="msg-user">Фотограф</div>
+      <div class="msg-bot">📸 Заполним профиль — это займёт минуту.</div>
+      <div class="msg-bot"><b>Имя</b><br>Как тебя зовут?</div>
+      <div class="msg-user">Катя</div>
+      <div class="msg-bot"><b>Фото</b><br>Загрузи фото профиля.</div>
+      <div class="msg-user">📎 kate.jpg</div>
+      <div class="msg-bot"><b>О себе</b><br>Коротко о своих проектах и опыте.</div>
+      <div class="msg-user">Снимаю fashion и lifestyle. 3 года опыта, работала с локальными брендами.</div>
+      <div class="msg-bot"><b>Запрос</b><br>Кого ищешь для коллаборации?</div>
+      <div class="msg-user">Ищу бренды одежды или визажистов для совместных съёмок</div>
+      <div class="msg-bot">Выбери теги:
+        <div class="btn-row" style="margin-top:6px">
+          <button class="tg-btn" onclick="this.classList.toggle('sel')">#мода</button>
+          <button class="tg-btn" onclick="this.classList.toggle('sel')">#портрет</button>
+          <button class="tg-btn" onclick="this.classList.toggle('sel')">#lifestyle</button>
+          <button class="tg-btn" onclick="this.classList.toggle('sel')">#бьюти</button>
+          <button class="tg-btn" onclick="this.classList.toggle('sel')">#контент</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="tg-btn blue" onclick="send('Профиль готов ✓','c_feed')">Готово →</button>
+        </div>
+      </div>
+    `
+  },
+
+  c_feed: {
+    label: 'Лента',
+    render: () => `
+      <div class="msg-bot">✅ Профиль готов! <b>5 бесплатных лайков</b> для старта.
+        <div class="likes-bar">
+          <span style="font-size:11px;margin-right:4px">Лайки:</span>
+          <div class="like-dot avail"></div><div class="like-dot avail"></div>
+          <div class="like-dot avail"></div><div class="like-dot avail"></div>
+          <div class="like-dot avail"></div>
+          <span style="margin-left:6px;font-size:11px;color:var(--color-text-secondary)">5 из 5</span>
+        </div>
+        <div class="card-swipe">
+          <div class="card-photo" style="background:#fce4f3">
+            <div class="card-initials" style="background:#f7bbdf;color:#99235e">МА</div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Мария Антонова</div>
+            <div class="card-spec">Визажист · Москва</div>
+            <div class="card-tags">
+              <span class="tag" style="background:#fce4f3;color:#99235e">#бьюти</span>
+              <span class="tag" style="background:#fce4f3;color:#99235e">#мода</span>
+              <span class="tag" style="background:#EBF5FB;color:#1a7aaa">#съёмки</span>
+            </div>
+          </div>
+          <div class="card-request">💬 Ищу фотографа для совместных съёмок и работы с брендами</div>
+          <div class="card-actions">
+            <button class="btn-like btn-skip" onclick="send('Пропустить','c_feed')">✕ Пропустить</button>
+            <button class="btn-like btn-heart" onclick="send('❤️ Лайк!','c_match')">❤ Лайк!</button>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  c_match: {
+    label: 'Мэтч',
+    render: () => `
+      <div class="msg-user">❤️ Лайк!</div>
+      <div class="msg-bot">
+        <div style="background:white;border-radius:12px;border:0.5px solid var(--color-border-tertiary);overflow:hidden">
+          <div style="background:#f0f9ff;padding:10px 12px;display:flex;align-items:center;gap:8px;border-bottom:0.5px solid var(--color-border-tertiary)">
+            <div style="font-size:20px">🎉</div>
+            <div>
+              <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">Это мэтч!</div>
+              <div style="font-size:11px;color:var(--color-text-secondary)">Мария тоже поставила тебе лайк</div>
+            </div>
+          </div>
+          <div style="padding:10px 12px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+              <div style="width:36px;height:36px;border-radius:50%;background:#f7bbdf;color:#99235e;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0">МА</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Мария Антонова</div>
+                <div style="font-size:11px;color:var(--color-text-secondary)">Визажист · Москва</div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px">Вот её контакты:</div>
+            <div class="contact-row">
+              <i class="ti ti-brand-telegram" style="font-size:18px;color:#2AABEE" aria-hidden="true"></i>
+              <div>
+                <div class="contact-label">Telegram</div>
+                <div class="contact-val">@maria_mua</div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <i class="ti ti-brand-instagram" style="font-size:18px;color:#C13584" aria-hidden="true"></i>
+              <div>
+                <div class="contact-label">Instagram</div>
+                <div class="contact-val">@mariamua_photo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="msg-bot">Напиши первой и запускайте коллаборацию! 🚀
+        <div class="btn-row" style="margin-top:6px">
+          <button class="tg-btn" onclick="goTo('c_feed')">← В ленту</button>
+          <button class="tg-btn" onclick="goTo('likes')">Купить лайки</button>
+        </div>
+      </div>
+    `
+  },
+
+  b_sphere: {
+    label: 'Сфера',
+    render: () => `
+      <div class="msg-user">Я — Бизнес 🏢</div>
+      <div class="msg-bot">Отлично! В какой сфере работает ваш бизнес?</div>
+      <div class="msg-bot"><div class="btn-row">
+        <button class="tg-btn" onclick="send('Мода и одежда','b_profile')">Мода</button>
+        <button class="tg-btn" onclick="send('Красота и уход','b_profile')">Красота</button>
+        <button class="tg-btn" onclick="send('Еда и рестораны','b_profile')">Еда</button>
+        <button class="tg-btn" onclick="send('Мероприятия','b_profile')">Мероприятия</button>
+        <button class="tg-btn" onclick="send('Технологии','b_profile')">Технологии</button>
+        <button class="tg-btn" onclick="send('Другое','b_profile')">Другое</button>
+      </div></div>
+    `
+  },
+
+  b_profile: {
+    label: 'Профиль бизнеса',
+    render: () => `
+      <div class="msg-user">Мода и одежда</div>
+      <div class="msg-bot">📋 Заполним профиль компании.</div>
+      <div class="msg-bot"><b>Название компании</b></div>
+      <div class="msg-user">Blossom Store</div>
+      <div class="msg-bot"><b>Логотип</b><br>Загрузите логотип или фото бренда.</div>
+      <div class="msg-user">📎 logo.png</div>
+      <div class="msg-bot"><b>О компании</b><br>Коротко: что вы делаете и какие у вас проекты?</div>
+      <div class="msg-user">Локальный бренд женской одежды, развиваем соцсети и ищем партнёров для контента</div>
+      <div class="msg-bot"><b>Запрос</b><br>Кого ищете для коллаборации — креатора или другой бизнес?</div>
+      <div class="msg-user">Ищем фотографов и визажистов для съёмок новых коллекций</div>
+      <div class="msg-bot"><b>Формат коллаборации</b><br>Что вы готовы предложить партнёру?</div>
+      <div class="msg-bot"><div class="btn-row">
+        <button class="tg-btn" onclick="this.classList.toggle('sel')">Бартер</button>
+        <button class="tg-btn" onclick="this.classList.toggle('sel')">Оплата</button>
+        <button class="tg-btn" onclick="this.classList.toggle('sel')">Взаимный пиар</button>
+        <button class="tg-btn" onclick="this.classList.toggle('sel')">Обсуждаем</button>
+      </div>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="tg-btn blue" onclick="send('Профиль готов ✓','b_feed')">Готово →</button>
+      </div></div>
+    `
+  },
+
+  b_feed: {
+    label: 'Лента',
+    render: () => `
+      <div class="msg-bot">✅ Профиль готов! <b>5 бесплатных лайков</b> для старта.
+        <div class="likes-bar">
+          <span style="font-size:11px;margin-right:4px">Лайки:</span>
+          <div class="like-dot avail"></div><div class="like-dot avail"></div>
+          <div class="like-dot avail"></div><div class="like-dot avail"></div>
+          <div class="like-dot avail"></div>
+          <span style="margin-left:6px;font-size:11px;color:var(--color-text-secondary)">5 из 5</span>
+        </div>
+        <div class="card-swipe">
+          <div class="card-photo" style="background:#e8f5e9">
+            <div class="card-initials" style="background:#c8e6c9;color:#2e7d32">АС</div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Алексей Смирнов</div>
+            <div class="card-spec">Фотограф · Санкт-Петербург</div>
+            <div style="margin-top:4px">
+              <span style="font-size:10px;background:#e3f2fd;color:#1565c0;padding:2px 7px;border-radius:4px">Бартер · Оплата</span>
+            </div>
+            <div class="card-tags" style="margin-top:6px">
+              <span class="tag" style="background:#e8f5e9;color:#2e7d32">#мода</span>
+              <span class="tag" style="background:#e8f5e9;color:#2e7d32">#fashion</span>
+              <span class="tag" style="background:#EBF5FB;color:#1a7aaa">#контент</span>
+            </div>
+          </div>
+          <div class="card-request">💬 Ищу бренды одежды для fashion-съёмок и совместных проектов</div>
+          <div class="card-actions">
+            <button class="btn-like btn-skip" onclick="send('Пропустить','b_feed')">✕ Пропустить</button>
+            <button class="btn-like btn-heart" onclick="send('❤️ Лайк!','b_match')">❤ Лайк!</button>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  b_match: {
+    label: 'Мэтч',
+    render: () => `
+      <div class="msg-user">❤️ Лайк!</div>
+      <div class="msg-bot">
+        <div style="background:white;border-radius:12px;border:0.5px solid var(--color-border-tertiary);overflow:hidden">
+          <div style="background:#f0f9ff;padding:10px 12px;display:flex;align-items:center;gap:8px;border-bottom:0.5px solid var(--color-border-tertiary)">
+            <div style="font-size:20px">🎉</div>
+            <div>
+              <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">Это мэтч!</div>
+              <div style="font-size:11px;color:var(--color-text-secondary)">Алексей тоже поставил вам лайк</div>
+            </div>
+          </div>
+          <div style="padding:10px 12px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+              <div style="width:36px;height:36px;border-radius:50%;background:#c8e6c9;color:#2e7d32;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0">АС</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Алексей Смирнов</div>
+                <div style="font-size:11px;color:var(--color-text-secondary)">Фотограф · Санкт-Петербург</div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px">Вот его контакты:</div>
+            <div class="contact-row">
+              <i class="ti ti-brand-telegram" style="font-size:18px;color:#2AABEE" aria-hidden="true"></i>
+              <div>
+                <div class="contact-label">Telegram</div>
+                <div class="contact-val">@alex_photo</div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <i class="ti ti-brand-instagram" style="font-size:18px;color:#C13584" aria-hidden="true"></i>
+              <div>
+                <div class="contact-label">Instagram</div>
+                <div class="contact-val">@alexsmirnovphoto</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="msg-bot">Напишите первыми и договоритесь о деталях! 🚀
+        <div class="btn-row" style="margin-top:6px">
+          <button class="tg-btn" onclick="goTo('b_feed')">← В ленту</button>
+          <button class="tg-btn" onclick="goTo('likes')">Купить лайки</button>
+        </div>
+      </div>
+    `
+  },
+
+  likes: {
+    label: 'Купить лайки',
+    render: () => `
+      <div class="msg-bot">💙 Бесплатные лайки закончились.<br>Выбери пакет:</div>
+      <div class="msg-bot">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="background:white;border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">10 лайков</div>
+              <div style="font-size:11px;color:var(--color-text-secondary)">39 ₽ / лайк</div>
+            </div>
+            <button class="tg-btn" onclick="send('Купить 10 лайков','c_feed')" style="font-size:12px;padding:5px 10px">390 ₽</button>
+          </div>
+          <div style="background:#f0f9ff;border:1.5px solid #2AABEE;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">30 лайков</div>
+                <span style="font-size:10px;background:#2AABEE;color:white;padding:2px 6px;border-radius:4px">популярный</span>
+              </div>
+              <div style="font-size:11px;color:var(--color-text-secondary)">33 ₽ / лайк</div>
+            </div>
+            <button class="btn-like btn-heart" onclick="send('Купить 30 лайков','c_feed')" style="padding:6px 10px;font-size:12px;border-radius:8px">990 ₽</button>
+          </div>
+          <div style="background:white;border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">100 лайков</div>
+              <div style="font-size:11px;color:var(--color-text-secondary)">25 ₽ / лайк</div>
+            </div>
+            <button class="tg-btn" onclick="send('Купить 100 лайков','c_feed')" style="font-size:12px;padding:5px 10px">2 490 ₽</button>
+          </div>
+        </div>
+      </div>
+      <div class="msg-bot" style="font-size:12px;color:var(--color-text-secondary)">Лайки действуют 6 месяцев · Безопасная оплата</div>
+    `
+  }
+};
+
+const creatorFlow = ['start','c_spec','c_profile','c_feed','c_match','likes'];
+const bizFlow    = ['start','b_sphere','b_profile','b_feed','b_match','likes'];
+
+function setType(t) { userType = t; }
+
+function buildDots(screenId) {
+  const flow = userType === 'biz' ? bizFlow : creatorFlow;
+  const dotsEl = document.getElementById('dots');
+  dotsEl.innerHTML = flow.map(id => {
+    const active = id === screenId ? 'active' : '';
+    return `<div class="dot-group" onclick="goTo('${id}')">
+      <div class="dot ${active}"></div>
+      <div class="dot-label">${allScreens[id].label.split(' ')[0]}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderScreen(id) {
+  const s = allScreens[id];
+  if (!s) return;
+  const chat = document.getElementById('chat');
+  chat.innerHTML = s.render();
+  chat.scrollTop = chat.scrollHeight;
+  document.getElementById('screen-label').textContent = s.label;
+  document.getElementById('back-btn').style.display = id === 'start' ? 'none' : 'block';
+  buildDots(id);
+  current = id;
+}
+
+function send(text, next) {
+  const chat = document.getElementById('chat');
+  const msg = document.createElement('div');
+  msg.className = 'msg-user';
+  msg.textContent = text;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+  setTimeout(() => goTo(next), 380);
+}
+
+function goTo(id) {
+  if (id !== current) hist.push(current);
+  renderScreen(id);
+}
+
+function goBack() {
+  if (hist.length > 0) renderScreen(hist.pop());
+}
+
+renderScreen('start');
+</script>

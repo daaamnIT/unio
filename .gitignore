@@ -1,0 +1,15 @@
+# Credentials
+bot_token.py
+yookassa.py
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# DB
+*.db
+*.sqlite3
